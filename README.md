@@ -47,7 +47,7 @@ Each page lives in its own folder under `src/app/features/` and is lazy-loaded. 
    - httpErrorInterceptor handles failed API calls. It turns them into an ApiError, shows one clear notification (including the reference id for server errors), and re-throws so the calling code can still react.
    - GlobalErrorHandler handles everything else: template errors, bugs in effects, unhandled promises. It logs the error and shows a generic message, and skips errors layer 1 already reported, so you never get two messages for one failure.
 
-## Code quality: ESLint, Prettier, Husky and lint-staged
+## Code quality
 
 Husky is installed automatically by `npm install` (via the `prepare` script).
 
