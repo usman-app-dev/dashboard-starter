@@ -4,7 +4,7 @@ Angular 22 application with Angular Material.
 
 ## Adding a page
 
-Each page lives in its own folder under `src/app/features/` and is lazy-loaded, so its code only downloads when someone opens it. Example for a "Reports" page:
+Each page lives in its own folder under `src/app/features/` and is lazy-loaded. Example for a "Reports" page:
 
 1. **Create the component:**
 
