@@ -26,7 +26,7 @@ Each page lives in its own folder under `src/app/features/` and is lazy-loaded. 
    ];
    ```
 
-   `loadComponent` with `import()` makes the page **lazy-loaded**: the build puts it in its own file, which the browser downloads only when the page is first opened. This keeps the initial download small as pages are added. Don't import the component at the top of the file and use `component: Reports` instead, as that bundles it into the initial download.
+   `loadComponent` with `import()` makes the page **lazy-loaded**: the build puts it in its own file, which the browser downloads only when the page is first opened. This keeps the initial download small as pages are added.
 
 3. **Add it to the sidenav** in the `navItems` array in `src/app/core/layout/sidenav/sidenav.ts`:
 
@@ -34,10 +34,7 @@ Each page lives in its own folder under `src/app/features/` and is lazy-loaded. 
    { label: 'Reports', icon: 'bar_chart', route: '/reports' },
    ```
 
-   `icon` is a Material Symbols name. Browse them at [fonts.google.com/icons](https://fonts.google.com/icons) and use the name shown there in lowercase, e.g. `bar_chart`.
-
 `route` must match the route's `path` with a leading `/`. The link is highlighted when that page is open.
-
 
 - **Home has no page yet.** Its nav link goes to `/`, but no route has `path: ''`, so the content area is empty. Add one with the steps above.
 - **Links only highlight on an exact URL match.** A page with sub-pages, e.g. `/reports/123`, won't keep "Reports" highlighted. To change that, edit `[routerLinkActiveOptions]` in `sidenav.html`.
