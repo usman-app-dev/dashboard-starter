@@ -38,12 +38,11 @@ Each page lives in its own folder under `src/app/features/` and is lazy-loaded, 
 
 `route` must match the route's `path` with a leading `/`. The link is highlighted when that page is open.
 
-### Good to know
 
 - **Home has no page yet.** Its nav link goes to `/`, but no route has `path: ''`, so the content area is empty. Add one with the steps above.
 - **Links only highlight on an exact URL match.** A page with sub-pages, e.g. `/reports/123`, won't keep "Reports" highlighted. To change that, edit `[routerLinkActiveOptions]` in `sidenav.html`.
 
-## Not Included But Nice To Have
+## Possible Extensions
 
 1. A loading/spinner interceptor that tracks in-flight requests globally.
 2. A user-facing notification service so errors surface consistently rather than through ad hoc alert() calls.
@@ -53,16 +52,7 @@ Each page lives in its own folder under `src/app/features/` and is lazy-loaded, 
 
 ## Code quality: ESLint, Prettier, Husky and lint-staged
 
-| Tool        | Job                                                       | Changes files?       |
-| ----------- | --------------------------------------------------------- | -------------------- |
-| Prettier    | Formats code (`.prettierrc`)                              | Yes, formatting only |
-| ESLint      | Reports likely bugs in `.ts` files (`eslint.config.js`)   | No, report only      |
-| Husky       | Runs `.husky/pre-commit` on every `git commit`            | No                   |
-| lint-staged | Runs the checks on staged files (`lint-staged.config.js`) | No                   |
-
 Husky is installed automatically by `npm install` (via the `prepare` script).
-
-### What happens on `git commit`
 
 If any `.ts` or `.html` file is staged, these run in order and the first failure stops the commit:
 
@@ -73,29 +63,4 @@ If any `.ts` or `.html` file is staged, these run in order and the first failure
 
 If only `.scss`, `.css`, `.json` or `.md` files are staged, only Prettier runs. Other file types are not checked.
 
-If a step fails, the commit is cancelled, the errors are printed and your files are restored exactly as they were. Fix the errors, `git add` and commit again.
-
-### ESLint rules
-
-Only the JavaScript and TypeScript recommended rule sets are used, plus `no-unreachable`. They are aimed at real bugs, not style. Every rule is an error, so any problem blocks the commit. Examples:
-
-- unused variables, imports, parameters and `catch` variables (`_` prefix does not exempt)
-- any use of `any` (use `unknown` or a real type)
-- unreachable code after `return`, `throw`, `break` or `continue`
-- `let` that is never reassigned (`prefer-const`)
-
-Not checked: code style beyond Prettier formatting, Angular best practices, template accessibility.
-
-### Ignoring a rule
-
-Put a comment on the line above. Always name the rule (it is shown in the commit error). A bare `eslint-disable-next-line` turns off every rule for that line.
-
-- These comments only silence ESLint, not the type check. For a TypeScript error use `// @ts-expect-error <reason>` on the line above. `// @ts-ignore` is blocked by ESLint.
-- If a disable comment is no longer needed, ESLint shows a warning. It does not block the commit, but `npm run lint` shows it so you can remove it.
-
-### Good to know
-
-- The type check covers the **whole project as it is on disk**, not just staged files. A broken unstaged or untracked `.ts` file will still block the commit.
-- Tests do not run on commit. Run `npm test` yourself.
-- Warnings are not shown on commit (lint-staged only prints failing output). There are currently no warning-level rules.
-- `git commit --no-verify` skips the hook for one commit. Use sparingly.
+Only the JavaScript and TypeScript recommended rule sets are used, plus `no-unreachable`.
